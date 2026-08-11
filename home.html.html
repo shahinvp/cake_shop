@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Shop</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #d2a679;
+            /* Warm caramel */
+            --secondary-color: #f7e8df;
+            /* Soft cream */
+            --accent-color: #5c3a21;
+            /* Chocolate brown */
+            --text-color: #333333;
+            --bg-light: #fffcf9;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--accent-color);
+        }
+
+        /* Navbar Styling */
+        .custom-navbar {
+            background-color: rgba(255, 252, 249, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--accent-color) !important;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: linear-gradient(rgba(255, 252, 249, 0.7), rgba(255, 252, 249, 0.7)), url('image/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(210, 166, 121, 0.4);
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(92, 58, 33, 0.4);
+        }
+
+        /* About / Intro */
+        .intro-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--secondary-color);
+        }
+
+        .intro-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-section p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Cards Section */
+        .products-section {
+            padding: 80px 0;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #fff;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 15px;
+            font-family: var(--font-heading);
+        }
+
+        .special-offer-card {
+            background-color: var(--secondary-color);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .special-offer-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .special-offer-card .discount {
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        /* Promo Section */
+        .promo-section {
+            background-color: #fcf4f1;
+            padding: 80px 0;
+            margin-top: 50px;
+        }
+
+        .promo-content {
+            padding: 40px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .promo-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .promo-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .intro-section h2 {
+                font-size: 2.5rem;
+            }
+
+            .promo-image {
+                margin-top: 30px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">Cake Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#info">INFO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cakes">MENU</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cakes">CAKES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#parties">PARTIES</a>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">CONTACT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-md-10">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Bite into<br>Happiness.</h1>
+                        <p class="lead mb-4" style="color: var(--accent-color); font-weight: 500;">Freshly baked
+                            everyday with love and premium ingredients.</p>
+                        <button class="btn btn-primary-custom">ORDER NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section id="info" class="intro-section">
+        <div class="container">
+            <p class="text-uppercase tracking-wide mb-2"
+                style="color: var(--primary-color); font-weight: 600; letter-spacing: 2px;">Since 2010</p>
+            <h2>HANDCRAFTED CAKES</h2>
+            <p>Every cake is a piece of art. We use only the finest ingredients to craft delicious and beautiful cakes
+                that make your special moments even sweeter. Our master bakers pour their passion into every layer.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="cakes" class="products-section">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card card">
+                        <img src="image/truffle_cake.png" class="card-img-top" alt="Chocolate Truffle Cake">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Chocolate Truffle Cake</h5>
+                            <p class="card-text text-muted flex-grow-1">Rich, decadent chocolate layers with velvety
+                                truffle frosting.</p>
+                            <div class="price-tag">$40.60</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card card">
+                        <img src="image/strawberry_cake.png" class="card-img-top" alt="Strawberry Chocolate Cake">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Strawberry Chocolate</h5>
+                            <p class="card-text text-muted flex-grow-1">Fresh strawberries nestled in light chocolate
+                                sponge.</p>
+                            <div class="price-tag">$20.70</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card card">
+                        <img src="image/dark_choco_cake.png" class="card-img-top" alt="Dark Chocolate Cake">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Dark Chocolate Cake</h5>
+                            <p class="card-text text-muted flex-grow-1">Intense 70% dark chocolate with a smooth, glossy
+                                ganache.</p>
+                            <div class="price-tag">$39.50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Offer Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="special-offer-card">
+                        <h4 class="text-uppercase mb-0">Seasonal</h4>
+                        <h3>Specials</h3>
+                        <div class="discount">$1 OFF</div>
+                        <p class="text-muted mb-4">Try our new seasonal flavors with a special discount!</p>
+                        <h4
+                            style="text-decoration: line-through; color: #999; font-size: 1.2rem; display: inline-block; margin-right: 10px;">
+                            $44.6</h4>
+                        <h4
+                            style="display: inline-block; font-size: 1.8rem; color: var(--accent-color); font-family: var(--font-heading);">
+                            $43.60</h4>
+                        <button class="btn btn-primary-custom mt-4 w-100">ORDER NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section id="parties" class="promo-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="promo-content">
+                        <h2 class="display-4" style="color: var(--accent-color);">LIMITED TIME PROMO</h2>
+                        <p>Celebrate with us! For a limited time, get exclusive discounts on our signature collection.
+                            Perfect for birthdays, anniversaries, or just a sweet treat for yourself. Follow us on
+                            social media for more surprise offers.</p>
+
+                        <div class="social-icons mt-3">
+                            <a href="#"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="image/promo_banner.png" class="promo-image" alt="Special Cake Promo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact"
+        style="background-color: var(--accent-color); color: #fff; padding: 40px 0; text-align: center;">
+        <div class="container">
+            <h3 style="color: #fff; margin-bottom: 20px;">Cake Shop</h3>
+            <p style="color: rgba(255,255,255,0.7);">&copy; 2026 Cake Shop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
